@@ -1,0 +1,34 @@
+http://www.cnblogs.com/imyalost/p/7733386.html
+https://zhuanlan.zhihu.com/p/30511486?from=timeline&isappinstalled=0
+https://my.oschina.net/cctester/blog/994727
+http://www.cnblogs.com/imyalost/p/7751981.html
+
+http://docs.grafana.org/features/datasources/influxdb/
+
+基于InfluxDB&Grafana的JMeter实时性能测试数据的监控和展示
+https://blog.csdn.net/RickyOne_RR/article/details/50637839
+Grafana3.1.0的使用
+https://blog.csdn.net/tony_bo/article/details/54095616
+
+jmeter Real-time results
+http://jmeter.apache.org/usermanual/realtime-results.html
+
+
+Jmeter + Grafana + InfluxDB 性能测试监控
+https://www.cnblogs.com/yyhh/p/5990228.html
+
+
+基于InfluxDB&Grafana的JMeter实时性能测试数据的监控和展示
+https://blog.csdn.net/RickyOne_RR/article/details/50637839
+
+jmeter-性能监控（InfluxDB+Grafana）
+https://www.cnblogs.com/nzyjlr/p/7754381.html
+
+使用Grafana实现 Jmeter实时监控
+https://www.jianshu.com/p/febe69ad0b8f
+
+windows版influxDB安装与配置
+https://blog.csdn.net/xiaocxyczh/article/details/78682211
+
+Windows下本机简易监控系统搭建（Telegraf+Influxdb+Grafana）
+http://blog.51cto.com/11512826/2056183
