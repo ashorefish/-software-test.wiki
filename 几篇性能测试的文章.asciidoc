@@ -32,3 +32,7 @@ https://blog.csdn.net/xiaocxyczh/article/details/78682211
 
 Windows下本机简易监控系统搭建（Telegraf+Influxdb+Grafana）
 http://blog.51cto.com/11512826/2056183
+
+
+
+http://www.testautomationguru.com/jmeter-real-time-results-influxdb-grafana/
