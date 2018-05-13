@@ -46,3 +46,6 @@ https://www.blazemeter.com/blog/how-to-use-grafana-to-monitor-jmeter-non-gui-res
 http://www.testautomationguru.com/jmeter-real-time-results-influxdb-grafana/
 http://jmeter.apache.org/usermanual/realtime-results.html
 http://docs.grafana.org/features/datasources/influxdb/
+
+使用 Collectd + InfluxDB + Grafana 监控主机
+https://blog.csdn.net/caodanwang/article/details/51967379
