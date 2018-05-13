@@ -38,3 +38,5 @@ http://blog.51cto.com/11512826/2056183
 http://www.testautomationguru.com/jmeter-real-time-results-influxdb-grafana/
 
 http://jmeter.apache.org/usermanual/realtime-results.html
+
+netstat -aon|findstr "8080" 
