@@ -49,3 +49,5 @@ http://docs.grafana.org/features/datasources/influxdb/
 
 使用 Collectd + InfluxDB + Grafana 监控主机
 https://blog.csdn.net/caodanwang/article/details/51967379
+
+https://blog.csdn.net/wudufeng/article/details/78567866
