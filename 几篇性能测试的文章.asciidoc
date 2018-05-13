@@ -40,3 +40,9 @@ http://www.testautomationguru.com/jmeter-real-time-results-influxdb-grafana/
 http://jmeter.apache.org/usermanual/realtime-results.html
 
 netstat -aon|findstr "8080" 
+
+
+https://www.blazemeter.com/blog/how-to-use-grafana-to-monitor-jmeter-non-gui-results
+http://www.testautomationguru.com/jmeter-real-time-results-influxdb-grafana/
+http://jmeter.apache.org/usermanual/realtime-results.html
+http://docs.grafana.org/features/datasources/influxdb/
