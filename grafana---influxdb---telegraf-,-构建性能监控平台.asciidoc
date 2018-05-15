@@ -1,2 +1,5 @@
 https://www.cnblogs.com/Scissors/p/5977670.html
 可配置配置刷新时间
+
+性能测试工具 JMeter 实时监控仪表板配置 (Grafana + InfluxDB)
+https://testerhome.com/topics/11256
