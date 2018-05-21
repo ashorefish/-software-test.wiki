@@ -11,7 +11,9 @@ Tomcat配置文件server.xml,修改 maxPostSize，然后保存
 <Connector port="8080" protocol="HTTP/1.1"  
 connectionTimeout="20000"  
 redirectPort="8443"  
-maxPostSize="1073741824"/>  
+maxPostSize="1073741824"/> 
+
+tomcat.maxPostSize在这种content-type下才会起作用：application/x-www-form-urlencoded
 
 tomcat7.0.63之前：
 maxPostSize 	The maximum size in bytes of the POST which will be handled by the container FORM URL parameter parsing. The limit can be disabled by setting this attribute to a value less than or equal to 0. If not specified, this attribute is set to 2097152 (2 megabytes).
