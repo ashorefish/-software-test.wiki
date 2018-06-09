@@ -12,3 +12,6 @@ https://github.com/taobao/sqlautoreview
 http://blog.51cto.com/hcymysql/2053798
 
 https://segmentfault.com/a/1190000011156080
+
+session
+https://www.cnblogs.com/kerrycode/p/4100865.html
