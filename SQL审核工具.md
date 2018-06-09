@@ -10,3 +10,5 @@ https://github.com/taobao/sqlautoreview
 
 贺春旸-SQL自审工具sqlreview
 http://blog.51cto.com/hcymysql/2053798
+
+https://segmentfault.com/a/1190000011156080
