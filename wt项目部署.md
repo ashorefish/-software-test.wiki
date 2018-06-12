@@ -22,8 +22,22 @@ location ^~ /wt/ {
                         proxy_pass http://apiwt.xpe87.com/xpe-products-wt-api/wt/;
 
 3、控件下载地址
-wt-common.properties里security.controlpkg.path，这个配置项就是控件地址配置
+security.controlpkg.path，这个配置项就是控件地址配置
 带着plugin就行了nginx里有plugin的转发
+
+4、券商模式需要在nginx中配置
+
+#网厅前台
+    server {
+
+                listen 80;
+                server_name front.wt87.com;
+                client_max_body_size    1000m;
+                access_log logs/wt.log main;
+                index home.html;
+                set $secname cnht;  #配置券商
+                set $baseroot /root/crh_test/project-qybwt/sp0pack3patch3/xpe-products-wt-front-static;
+             #已作废   rewrite   ^/std/(.*)$                           https://wt.dbzqtest.com/$1  last;
 
 
 
