@@ -20,6 +20,8 @@ oracle scope=both和scope=spfile区别
     有一些参数只允许用这种方法更改，scope=memory 仅仅更改内存，不改spfile。也就是下次
 启动就失效了
     scope=both 内存和spfile都更改，不指定scope参数，等同于scope=both。
+show parameter sga;
+show parameter shared_pool;
 
 
 
