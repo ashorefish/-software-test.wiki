@@ -1,0 +1,29 @@
+SQL> alter system set sga_max_size=4096M scope=spfile;
+System altered.
+SQL> alter system set sga_target=4096M scope=spfile;
+System altered.
+如果是RAC环境，需要这样增加sid='*'：
+alter system set sga_target=20G scope=spfile sid='*';
+
+SQL> alter system set shared_pool_size=0 scope=spfile;---系统自动管理
+System altered.
+
+oracle scope=both和scope=spfile区别
+
+    scope=both
+    scope=spfile
+    Oracle spfile就是动态参数文件，里面设置了Oracle 的各种参数。所谓的动态，
+就是说你可以在不关闭数据库的情况下，更改数据库参数，记录在spfile里面。更改参数
+的时候，有4种scope选项，scope就是范围。
+    scope=spfile 仅仅更改spfile里面的记载，不更改内存，也就是不立即生效，而是等
+下次数据库启动生效。
+    有一些参数只允许用这种方法更改，scope=memory 仅仅更改内存，不改spfile。也就是下次
+启动就失效了
+    scope=both 内存和spfile都更改，不指定scope参数，等同于scope=both。
+
+
+
+
+
+
+
