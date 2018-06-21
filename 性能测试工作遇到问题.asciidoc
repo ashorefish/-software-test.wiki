@@ -6,3 +6,5 @@
 
 4、loadrunner 录制https 遇到证书问题 
 cer 如何转为perm
+
+5、JMeterPluginCMD命令行工具生成png图片和csv统计文件
