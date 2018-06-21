@@ -5,6 +5,34 @@
 3、jmeter 生成html报告
 
 4、loadrunner 录制https 遇到证书问题 
-cer 如何转为perm
-
+cer 如何转为perm 
+x509 -inform der -in cfzqtestcom.cer -out cfzqtestcom.pem 可以成功 用谷歌浏览器从网站上导出的der类型的cer证书
+x509 -inform base64 -in cfzqtestcom.cer -out cfzqtestcom.pem 一直失败  用谷歌浏览器从网站上导出的base64 cer证书
+loadrunner自带openssl工具
+ 
 5、JMeterPluginCMD命令行工具生成png图片和csv统计文件
+
+loadrunner 录制配置证书 录制不成功
+
+loadrunner 配置证书回放不成功
+
+loadrunner 不配置https证书
+录制成功，但回放不成功，遇到如下报错
+Action.c(18): Error -27780: [GENERAL_MSG_CAT_SSL_ERROR]connect to host "sjsctest.cfzqtest.com" failed: [10054] Connection reset by peer  	[MsgId: MERR-27780]
+
+解决办法参考
+http://www.cnblogs.com/wensiyang0916/p/6141296.html?utm_source=itdadao&utm_medium=referral
+https://www.cnblogs.com/luihengk/p/6816202.html
+
+Loadrunner默认发送是通过sockets（将http转换为sockets）发送的，而sockets默认SSL的版本为SSL2和SSL3。HTTPS协议录制的脚本以SSL3版本回放时会使sockets端口连接失败，会被服务器拒绝连接。
+解决方案一：设置Run-time Setting
+找到Internet Protocol - Preferences - Advanced，勾选“winlnet replay instead of sockets(windows only)”选项，即可。
+
+勾选这个选项后，LR就会使用winlnet的引擎回放脚本（只有windows使用）。Winlnet是微软的一个通信引挚，其IE是基于这个通信引挚，Winlnet不支持unix，而且该默式在vuser线程默式不能准确模块网络连接的速度以及连接的数量。
+
+解决方案二：
+在报错的链接前面加上如下代码：
+web_set_sockets_option("SSL_VERSION","TLS");
+再次回放问题得到解决，而且同时能够解决请求应答时间超过20s的请求
+解决方案二的原文来自：https://community.hpe.com/t5/LoadRunner-Practitioners-Forum/GENERAL-MSG-CAT-SSL-ERROR-Connection-failed-to-host-during/td-p/6202935
+
