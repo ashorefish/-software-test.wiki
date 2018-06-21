@@ -71,3 +71,6 @@ http://blog.sina.com.cn/s/blog_69d2c56c0102uydd.html
 
 
 前一段时间使用loadrunner测试ssl vpn时，使用ssl隧道一直配置不成功，经过查资料，终于成功，记录一下，方便大家测试。走ssl隧道与普通http，只需多设两个地方，1、tools->recording options->port mapping 选择 第二项 winINet level data 2、runtime setting -> Internet protocol->perference 选中 WinINet replay instead of sockets. 附件中有贴图。
+
+虫师
+https://www.cnblogs.com/fnng/archive/2012/07/15/2592344.html
