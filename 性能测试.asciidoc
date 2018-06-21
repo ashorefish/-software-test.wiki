@@ -1,0 +1,8 @@
+
+
+1、jmeter 事物控制器，把多个请求归为一个事物
+2、jmeter 录制https 脚本
+3、jmeter 生成html报告
+
+4、loadrunner 录制https 遇到证书问题 
+cer 如何转为perm
