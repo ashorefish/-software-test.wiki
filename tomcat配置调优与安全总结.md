@@ -25,27 +25,7 @@
     Tomcat内存优化主要是对 tomcat 启动参数优化，我们可以在 tomcat 的启动脚本 catalina.sh 中设置 JAVA_OPTS参数。
 
 1.   JAVA_OPTS参数说明
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
+
 -server 启用jdk 的 server 版； 
 -Xms   java虚拟机初始化时的最小内存； 
 -Xmx  java虚拟机可使用的最大内存； 
@@ -74,20 +54,6 @@
 1.2.3     生产案例
     根据作者本人的经验，生产环境需要确定对JVM的设置，还是需要根据java的运行状态，通过监控后，不断的调试的一个过程，没有那个配置一上来就可以适应所有的场景。以下就举列作者常用的一个JVM配置方式：
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
 JAVA_OPTS="
 -server 
 -Xms1024m
@@ -124,21 +90,13 @@ JAVA_OPTS="
     这些功能开发会在工程的WEB-INF目录下的web.xml中设置，运维了解下就好，者遇到类似问题可以找到解决思路。
 
 1.4.1     默认主页
-1
-2
-3
-4
-5
    <welcome-file-list>
        <welcome-file>index.html</welcome-file>
        <welcome-file>index.htm</welcome-file>
        <welcome-file>index.jsp</welcome-file>
    </welcome-file-list>
 1.4.2     自定义错误页面
-1
-2
-3
-4
+
 <error-page> 
 <error-code>404</error-code> 
 <location>/404.htm</location> 
@@ -146,39 +104,30 @@ JAVA_OPTS="
 
 
 1.4.3     定义会话超时时间
-1
-2
-3
+
    <session-config>
        <session-timeout>30</session-timeout>
    </session-config>
 1.4.4     禁止列目录
-1
-2
-3
-4
-       <init-param>
+     <init-param>
            <param-name>listings</param-name>
            <param-value>false</param-value>
        </init-param>
 1.5     管理AJP端口
     AJP是为 Tomcat 与 HTTP 服务器之间通信而定制的协议，能提供较高的通信速度和效率。如果tomcat前端放的是apache的时候，会使用到AJP这个连接器。由于我们公司前端是由nginx做的反向代理，因此不使用此连接器，因此需要注销掉该连接器。在{TOMCST_HOME}/conf/server.xml中找到下列代码，注释即可
 
-1
-2
-3
+
          <!--
    <Connector port="8009" protocol="AJP/1.3"redirectPort="8443" />
 -->
 1.6     取消默认gc监听
     如果开启了GClog，再开启GC监听，会影响GClog输出，功能重复，可以选择取消。
 
-1
-2
+
  <!-- 内存泄露侦测，对于垃圾回收不能处理的对像，它就会做日志，开启gcc后，不需要这个功能-->
  <!-- ListenerclassName="org.apache.catalina.core.JreMemoryLeakPreventionListener"gcDaemonProtection="false"/ -->
 1.7   自定义tomcat代码路径（2015-7-21新增）
-1
+
 <Context docBase="/code_path/code_file"path="/code_file " reloadable="false" />
 其中：
 
@@ -190,11 +139,6 @@ path这个是你访问网站的URL路径,要区别path的意义，请看下面�
 
 举例：
 
-1
-2
-3
-4
-5
 访问www.aaa.com
 <Context docBase="/code_path/code_file"path=" " reloadable="false" />
   
@@ -221,12 +165,6 @@ reloadable如果为true，会自动加载变化的动态文件，看起来挺智
 2.5     压缩管理
     tomcat作为一个应用服务器，也是支持 gzip 压缩功能的。我们可以在 server.xml 配置文件中的 Connector 节点中配置如下参数，来实现对指定资源类型进行压缩。
 
- 
-
-1
-2
-3
-4
   compression="on"            # 打开压缩功能
   compressionMinSize="50"     # 启用压缩的输出内容大小，默认为2KB
   noCompressionUserAgents="gozilla, traviata"      # 对于以下的浏览器，不启用压缩
@@ -245,13 +183,6 @@ reloadable如果为true，会自动加载变化的动态文件，看起来挺智
 想运行在该模式下，直接修改server.xml里的Connector节点,修改protocol为
 
  
-
-1
-2
-3
-4
-5
-6
  <Connector port="80" protocol="org.apache.coyote.http11.Http11NioProtocol"
          connectionTimeout="20000"
          URIEncoding="UTF-8"
@@ -267,12 +198,6 @@ reloadable如果为true，会自动加载变化的动态文件，看起来挺智
 
 安装APR
 
-1
-2
-3
-4
-5
-6
 sudo yum -y install apr  apr-devel
 tar zxvf tomcat-native.tar.gz //该文件在tomcat的bin目录下面
 cd tomcat-native-1.1.24-src/jni/native
@@ -291,29 +216,12 @@ Libraries have been installed in:
 
 安装成功后还需要对tomcat设置环境变量，方法是在catalina.sh文件中增加一 行：
 
-1
-2
-3
 CATALINA_OPTS="-Djava.library.path=/usr/local/apr/lib"
 修改8080端对应的
 protocol="org.apache.coyote.http11.Http11AprProtocol"
 2.7     Tomcat连接相关参数总结
 在Tomcat 配置文件 server.xml 中的 <Connector ... /> 配置中
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
 maxThreads 客户请求最大线程数
 minSpareThreads    Tomcat初始化时创建的 socket 线程数
 maxSpareThreads   Tomcat连接器的最大空闲 socket 线程数
@@ -333,24 +241,7 @@ connectionTimeout 定义建立客户连接超时的时间. 如果为 -1, 表示�
  
 
 2.8     生产配置实例
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
+
 <Connector port="8080" protocol="org.apache.coyote.http11.Http11NioProtocol"   #nio  利用java的异步io护理技术,noblocking IO技术.
         URIEncoding="UTF-8"    #设置编码
         minSpareThreads="25"  #Tomcat初始化时创建的 socket线程数
@@ -391,9 +282,6 @@ server.info=Apache Tomcat/7.0.53
 
 修改实例：
 
-1
-2
-3
   
      <Host name="localhost" appBase=""
            unpackWARs="false" autoDeploy="false">
@@ -413,24 +301,6 @@ server.info=Apache Tomcat/7.0.53
 
 修改/etc/sysctl.cnf文件，在最后追加如下内容：
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
 net.core.netdev_max_backlog = 32768
 net.core.somaxconn = 32768
 net.core.wmem_default = 8388608
@@ -461,8 +331,7 @@ net.ipv4.tcp_max_syn_backlog = 65536
 5.1     配置tomcat的status状态页
 步骤1：修改%tomcat安装路径%\conf \tomcat-users文件，配置admin设置权限。在<tomcat-users>中增加部分内容。具体如下：
 
-1
-2
+
  <role rolename="manager-gui"/>
  <user username="manager"password="1234" roles="manager-gui"/>
   注：用户名：manager,密码：1234
@@ -475,22 +344,6 @@ net.ipv4.tcp_max_syn_backlog = 65536
 
 备注2：若服务器中存在几个项目，单独对某个项目进行监控，则需要另行增加代码。
 
- 
-
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
 Free memory: 304.84 MB Total memory: 903.00MB Max memory: 7273.00 MB
 Free memory:空闲内存大小。
 Total memory:总内存大小。
@@ -517,142 +370,6 @@ curl --user manager:1234   http://you_tomcat_ip:port/manager/status?XML=true
 
 5.2     tomcat监控脚本
  
-
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71
-72
-73
-74
-75
-76
-77
-78
-79
-80
-81
-82
-83
-84
-85
-86
-87
-88
-89
-90
-91
-92
-93
-94
-95
-96
-97
-98
-99
-100
-101
-102
-103
-104
-105
-106
-107
-108
-109
-110
-111
-112
-113
-114
-115
-116
-117
-118
-119
-120
-121
-122
-123
-124
-125
-126
-127
-128
-129
-130
-131
-132
-133
-134
-135
 #!/bin/bash
 #auther：gushao
 #time：2015-5-4
