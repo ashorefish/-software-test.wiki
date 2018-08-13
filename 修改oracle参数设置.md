@@ -26,6 +26,11 @@ show parameter shared_pool;
 
 ORACLE在10g以后的版本中提供了新的迁移工具EXPDP/IMPDP，此工具无需设置客户端字符集，而是由ORACLE自动去识别并完全字符集的转换。这是因为EXPDP/IMPDP并不是完整意义上的客户端，它和EXP/IMP/sqlplus并不完全一样。它只是向oracle传输了一个命令，oracle在内部生成一个任务，文件只能导出在服务器上，而不能像exp/imp一样将文件导出到远程端。但前提依然是，目标数据库的字符集应是源数据库字符集的超集。
 
+expdp system/orcl@导出数据库网络服务名
+impdp system/orcl@导入数据库网络服务名
+
+或者你set Oracle_Sid= 切换一下，连网络服务名都不用配了
+
 
 
 
