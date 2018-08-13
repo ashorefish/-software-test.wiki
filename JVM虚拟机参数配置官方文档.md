@@ -15,3 +15,6 @@ JVM参数介绍（有点老的文）http://www.jvmer.com/jvm-xx-%E5%8F%82%E6%95%
 https://yq.aliyun.com/articles/20556
 [Java]jvm参数选项中文文档
 本文是基于最新的SUN官方文档Java SE 6 Hotspot VM Options 编写的译文。主要介绍JVM中的非稳态选项及其使用说明。
+
+JDK工具
+http://www.cnblogs.com/duanxz/p/4890475.html
