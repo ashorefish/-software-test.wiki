@@ -33,5 +33,49 @@ impdp system/orcl@导入数据库网络服务名
 
 
 
-
-
+IMP-00032: SQL statement exceeded buffer length
+IMP-00008: unrecognized statement in the export file: 
+  'Oracle_Database returns one entry for each database that is managed by Oracle
+Enterprise Manager. View entries are created using the databases that are known
+to the Enterprise Manager Management Repository. Note: A Real Application
+Cluster is presented...
+IMP-00032: SQL statement exceeded buffer length
+IMP-00008: unrecognized statement in the export file: 
+  'Oracle_DatabaseInstance contains one entry for each Oracle Instance that is
+centrally managed.  A Real Application Cluster has one entry for each of the
+instances that manipulate it.  Instances of Oracle_DatabaseInstance are created
+using the database ...
+IMP-00032: SQL statement exceeded buffer length
+IMP-00008: unrecognized statement in the export file: 
+  'An Oracle_DatabaseSystem represents the existence of an Oracle database
+environment as a manageable entity.  Instances of Oracle_DatabaseSystem are
+used to navigate to the software characteristics of the database environment
+that are modeled within the...
+IMP-00032: SQL statement exceeded buffer length
+IMP-00008: unrecognized statement in the export file: 
+  'The AssociatedDBSystem association identifies the database system that was used
+to create the database.This association links an Oracle Database with
+thedatabase system elements that are related.'
+IMP-00032: SQL statement exceeded buffer length
+IMP-00008: unrecognized statement in the export file: 
+  'The InstanceAvailableToDB association relates an Oracle database and its
+instances.'
+IMP-00032: SQL statement exceeded buffer length
+IMP-00008: unrecognized statement in the export file: 
+  'Oracle_DBInstanceStatistics contains statistics for a database instance.  These
+are retrieved from the Oracle Managment Repository that is managing the
+database upon request from a managment client.'
+IMP-00032: SQL statement exceeded buffer length
+IMP-00008: unrecognized statement in the export file: 
+  'Oracle_DatabaseStatistics provides current information about the statistics for
+a database.  Database statistics pertain to the database and have the same
+value regardless of the database instance that is used.'
+IMP-00032: SQL statement exceeded buffer length
+IMP-00008: unrecognized statement in the export file: 
+  'Oracle_CurrentDBInstanceStats is an association that relates a Oracle database
+instance to its current statistical information.'
+IMP-00032: SQL statement exceeded buffer length
+IMP-00008: unrecognized statement in the export file: 
+  'Oracle_CurrentDBStatistics is an association that relates a Oracle database to
+its current statistical information.'
+导入语句后面加个 buffer=100000000  重导吧
