@@ -10,3 +10,8 @@ JDK7 https://docs.oracle.com/javase/7/docs/technotes/tools/solaris/java.html
 ===========================
 
 JVM参数介绍（有点老的文）http://www.jvmer.com/jvm-xx-%E5%8F%82%E6%95%B0%E4%BB%8B%E7%BB%8D/
+
+
+https://yq.aliyun.com/articles/20556
+[Java]jvm参数选项中文文档
+本文是基于最新的SUN官方文档Java SE 6 Hotspot VM Options 编写的译文。主要介绍JVM中的非稳态选项及其使用说明。
