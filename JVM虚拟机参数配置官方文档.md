@@ -18,3 +18,9 @@ https://yq.aliyun.com/articles/20556
 
 JDK工具
 http://www.cnblogs.com/duanxz/p/4890475.html
+
+https://blog.csdn.net/u013970991/article/details/52036253
+使用 VisualVM 进行性能分析及调优
+
+https://blog.csdn.net/a58220655/article/details/75330365
+JVM内存区域划分（JDK6 7 8中的变化）
