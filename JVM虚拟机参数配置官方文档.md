@@ -24,3 +24,6 @@ https://blog.csdn.net/u013970991/article/details/52036253
 
 https://blog.csdn.net/a58220655/article/details/75330365
 JVM内存区域划分（JDK6 7 8中的变化）
+
+JVM内存模型
+https://www.cnblogs.com/therunningfish/archive/2016/05/24/5523995.html
