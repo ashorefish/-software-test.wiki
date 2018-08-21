@@ -11,4 +11,4 @@ upstream xx.xxx.com
   server            ;
 }
 proxy_pass   http://xx.xxx.com;
-
+https://www.cnblogs.com/EmptyFS/p/6253545.html
