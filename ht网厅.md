@@ -62,3 +62,13 @@ select * from SBB_USER_APPLY where BIZ_ID = 38 and status in(1);
 select * from SBB_USER_APPLY where BIZ_ID = 40 and status in(1,2,3,4,5);
 --研究所直播  待处理/处理中/审批中
 select * from OBS_USER_BISINESSES where BIZ_ID=59 and STATUS in(1,3,6);
+
+管理后台登录失败
+游谦(6718478)  18:14:31
+1. 有人改了系统时间，导致redis的验证码时间过期
+2. 有人改了config.properties的domain参数为httest.com, 导致cookie的域名不对，程序取不到验证码的session值，应该为httest.cairenhui.com
+有人把海通测试环境的配置直接拷贝过来了吧？
+树上猫(2922645865)  18:16:47
+2有可能，改系统时间这个就不知道为什么了，我以为一致和正常时间有差异
+游谦(6718478)  18:22:21
+嗯，主要是2
