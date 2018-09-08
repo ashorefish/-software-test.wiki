@@ -30,3 +30,10 @@ esb接口调用失败
 
 检查esb接口是否配置，阿里云环境是通过海通nginx中转了的
 
+掌厅查看协议报错
+修改
+#protocal_web_addr=http://api.httest.cairenhui.com/abc123/
+protocal_web_addr=http://bhmobile.httest.cairenhui.com/abc123
+和
+server.staticfile.cdn=http://bhmobile.httest.cairenhui.com/abc123
+保持一致后解决
