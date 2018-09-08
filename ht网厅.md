@@ -37,3 +37,28 @@ protocal_web_addr=http://bhmobile.httest.cairenhui.com/abc123
 和
 server.staticfile.cdn=http://bhmobile.httest.cairenhui.com/abc123
 保持一致后解决
+
+
+
+--身份证信息变更 审核中或部分成功的记录
+select * from obs_important_chg_apply o where ((STATUS=1 and remark='TOS') or STATUS=3) and src_order_no is not null order by  ID desc;
+--涉税信息更新 已提交记录
+select * from OBS_USER_RESID_CLASSIFICATION where STATUS = 1;
+--三方存管更新 已提交记录
+select * from OBS_USER_THIRD_DEPOSITY_APPLY where APPLY_SUCCESS_FLAG = 6;
+--风险警示  开通申请中 或 关闭中
+select * from SBB_USER_APPLY where (CURRENT_BIZ_UNIT_ID = 5201 and STATUS = 1) or (CURRENT_BIZ_UNIT_ID = 5202 and STATUS = 4) order by APPLY_ID desc;
+--CDR  开通SH/SZ 申请中 或者 CDR关闭 申请中
+select * from SBB_USER_APPLY where (CURRENT_BIZ_UNIT_ID = 3001 and STATUS = 1) or (CURRENT_BIZ_UNIT_ID = 3002 and STATUS = 1)
+union all
+select * from SBB_USER_APPLY where (CURRENT_BIZ_UNIT_ID = 3003 and STATUS = 1);
+--OTC 开通或关闭申请中
+select * from SBB_USER_APPLY where (CURRENT_BIZ_UNIT_ID = 1801 and STATUS = 1) or (CURRENT_BIZ_UNIT_ID = 1803 and STATUS = 1) order by APPLY_ID desc;
+--贵金属 已提交记录
+select * from SBB_USER_APPLY where BIZ_ID = 45 and status in(1);
+-- 融资融券客户信息采集 已提交
+select * from SBB_USER_APPLY where BIZ_ID = 38 and status in(1);
+--融资行权 股权融资合同申请已提交/成功/股票质押合同申请失败/股票质押合同申请成功，股权融资合同申请失败 /暂留
+select * from SBB_USER_APPLY where BIZ_ID = 40 and status in(1,2,3,4,5);
+--研究所直播  待处理/处理中/审批中
+select * from OBS_USER_BISINESSES where BIZ_ID=59 and STATUS in(1,3,6);
