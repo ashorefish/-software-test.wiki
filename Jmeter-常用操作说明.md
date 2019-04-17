@@ -26,3 +26,20 @@ Name of variable in which to store the result(optional)：设置一个参数
 {
 "phone":"130600${_Random(11111,99999,phone)}"
 }
+
+
+
+CSV Data Set Config各个参数的简要说明:
+FileName:和脚本同路径只需写文件名，如果不是则填写全路径名称
+File Encoding: 编码方式，可以不填写，默认为ANSI。如果有中文，建议utf-8
+Varible Names: 定义文本文件中的参数名，参数之间逗号分隔，定义后可在脚本在以Shell变量的同样的方式引用。如给出变量名user,pass，通过变量名引用${name},${pwd}
+
+Delimiter(use '\t' for Tab):这个是用来隔开变量的分隔符，如上面的user,pass，那分隔符就是“,”。
+Allow Quoated data: 双引号相关，例：如果参数中需包含逗号","或者双引号"，该项可以选择True
+Recycle on EOF: 设置为True后,允许循环取值
+Stop Thread on EOF: 当Recycle on EOF为false并且Stop Thread on EOF为true,则读完csv文件中的记录后,停止运行
+Sharing Mode: 设置是否线程共享。
+
+All threads：所有线程，所有线程循环取值，线程1取第一行，线程二取下一行。
+Current thread group：当前线程组，各个线程组分别循环取值。
+Current thread：当前线程，该测试计划内的所有线程都取第一行。
